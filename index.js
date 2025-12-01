@@ -7,26 +7,26 @@ dotenv.config();
 
 const app = express();
 
-// GLOBAL CORS
-app.use(
-  cors({
-    origin: "*",
-    methods: ["GET", "POST", "OPTIONS"],
-    allowedHeaders: ["Content-Type"],
-  })
-);
+// CORS FIX EXPRESS 5
+app.use((req, res, next) => {
+  res.header("Access-Control-Allow-Origin", "*");
+  res.header("Access-Control-Allow-Methods", "GET, POST, OPTIONS");
+  res.header("Access-Control-Allow-Headers", "Content-Type");
+
+  if (req.method === "OPTIONS") {
+    return res.sendStatus(200);
+  }
+
+  next();
+});
 
 app.use(express.json());
 
-// ROUTES
 app.use("/api/jawaban", jawabanRoutes);
 
-// HOME
 app.get("/", (req, res) => {
   res.send("API Anniversary 3 is running 💖");
 });
 
 const PORT = process.env.PORT || 3001;
-app.listen(PORT, () => {
-  console.log("Server berjalan di port " + PORT);
-});
+app.listen(PORT, () => console.log("Server berjalan di port " + PORT));
