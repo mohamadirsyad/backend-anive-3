@@ -5,7 +5,17 @@ import dotenv from "dotenv";
 
 const app = express();
 
-app.use(cors());
+app.use(
+  cors({
+    origin: ["http://localhost:5173", "https://anive-3.vercel.app", "*"],
+    methods: ["GET", "POST", "OPTIONS"],
+    allowedHeaders: ["Content-Type"],
+  })
+);
+
+// FIX PRE-FLIGHT (OPTIONS)
+app.options("*", cors());
+
 app.use(express.json());
 dotenv.config();
 // ROUTES
