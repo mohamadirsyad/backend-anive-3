@@ -7,7 +7,7 @@ dotenv.config();
 
 const app = express();
 
-// FIX CORS GLOBAL
+// GLOBAL CORS
 app.use(
   cors({
     origin: "*",
@@ -16,15 +16,12 @@ app.use(
   })
 );
 
-// FIX PRE-FLIGHT
-app.options("*", cors());
-
 app.use(express.json());
 
 // ROUTES
 app.use("/api/jawaban", jawabanRoutes);
 
-// HOME ROUTE
+// HOME
 app.get("/", (req, res) => {
   res.send("API Anniversary 3 is running 💖");
 });
