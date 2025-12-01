@@ -3,21 +3,24 @@ import cors from "cors";
 import jawabanRoutes from "./routes/jawaban.route.js";
 import dotenv from "dotenv";
 
+dotenv.config();
+
 const app = express();
 
+// FIX CORS GLOBAL
 app.use(
   cors({
-    origin: ["http://localhost:5173", "https://anive-3.vercel.app", "*"],
+    origin: "*",
     methods: ["GET", "POST", "OPTIONS"],
     allowedHeaders: ["Content-Type"],
   })
 );
 
-// FIX PRE-FLIGHT (OPTIONS)
+// FIX PRE-FLIGHT
 app.options("*", cors());
 
 app.use(express.json());
-dotenv.config();
+
 // ROUTES
 app.use("/api/jawaban", jawabanRoutes);
 
